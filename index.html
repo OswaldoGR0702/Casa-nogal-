@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Nogal - Mueblería a la medida</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F7F3EE',
+              terracotta: '#B05C22',
+              'terracotta-hover': '#984E1C',
+              olive: '#48543C',
+              espresso: '#362B23',
+              ink: '#211A16',
+              card: '#FFFFFF',
+              muted: '#6E655F',
+              line: '#E6DFD6',
+              lightBox: '#F3EDE4'
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #211A16;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hero-arch-frame {
+      border-top-left-radius: 80px;
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+      border-bottom-left-radius: 20px;
+      background-color: #EFE9DD;
+      background-image: linear-gradient(90deg, #F3EEE4 0%, #EFE9DD 50%, #E7DFD2 100%);
+    }
+    @media (min-width: 1024px) {
+      .hero-arch-frame {
+        border-top-left-radius: 160px;
+        border-top-right-radius: 24px;
+        border-bottom-right-radius: 24px;
+        border-bottom-left-radius: 24px;
+      }
+    }
+    .hero-scroll-track {
+      min-height: 230svh;
+    }
+    .hero-sticky-stage {
+      position: sticky;
+      top: 64px;
+    }
+    @media (min-width: 1024px) {
+      .hero-scroll-track {
+        min-height: 230vh;
+      }
+      .hero-sticky-stage {
+        top: 80px;
+      }
+    }
+    .comet-perspective {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+    .comet-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    .comet-card.is-tilting {
+      z-index: 20;
+      box-shadow: 0 22px 44px -10px rgba(43, 36, 31, 0.16);
+    }
+    .comet-card-media {
+      transform: translateZ(14px);
+    }
+    .comet-card-caption {
+      transform: translateZ(8px);
+    }
+    .comet-glare {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      opacity: 0;
+      z-index: 10;
+      mix-blend-mode: overlay;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.72) 8%,
+        rgba(255, 255, 255, 0.32) 28%,
+        rgba(255, 255, 255, 0) 72%
+      );
+      transition: opacity 220ms ease;
+    }
+    .comet-card.is-tilting .comet-glare {
+      opacity: var(--glare-opacity, 0.65);
+    }
+    .magnetic-zone {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+    }
+    .magnetic-btn {
+      will-change: transform;
+    }
+    .magnetic-btn-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: inherit;
+      will-change: transform;
+    }
+    .lens-container {
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .lens-magnifier {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms ease;
+      clip-path: circle(var(--lens-r, 0px) at var(--lens-x, 50%) var(--lens-y, 50%));
+    }
+    .lens-magnifier.is-active {
+      opacity: 1;
+    }
+    .lens-magnifier-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: var(--lens-x, 50%) var(--lens-y, 50%);
+      transform: scale(var(--lens-zoom, 1.8));
+      will-change: transform;
+    }
+    .lens-ring {
+      position: absolute;
+      z-index: 6;
+      pointer-events: none;
+      width: calc(var(--lens-r, 48px) * 2);
+      height: calc(var(--lens-r, 48px) * 2);
+      left: var(--lens-x, 50%);
+      top: var(--lens-y, 50%);
+      transform: translate(-50%, -50%) scale(0.85);
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(33, 26, 22, 0.24), inset 0 0 12px rgba(255, 255, 255, 0.35);
+      opacity: 0;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .lens-container.is-lens-active .lens-ring {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    @media (min-width: 1024px) {
+      .lens-container {
+        cursor: zoom-in;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .hero-scroll-track {
+        min-height: 0 !important;
+        height: auto !important;
+      }
+      .hero-sticky-stage {
+        position: static !important;
+        min-height: 0 !important;
+      }
+      .comet-card,
+      .comet-card-media,
+      .comet-card-caption,
+      .magnetic-btn,
+      .magnetic-btn-inner {
+        transform: none !important;
+        will-change: auto;
+      }
+      .comet-glare,
+      .lens-magnifier,
+      .lens-ring {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F7F3EE] sm:bg-[#fff8f5] text-[#362B23] lg:text-[#211A16] antialiased min-h-screen selection:bg-[#B05C22] selection:text-white">
+  <div class="min-h-screen sm:py-6 sm:px-6 lg:px-8">
+    <div class="max-w-[1200px] mx-auto bg-[#F7F3EE] sm:rounded-[24px] overflow-clip flex flex-col min-h-screen sm:min-h-[calc(100vh-3rem)] sm:shadow-[0_8px_30px_-4px_rgba(43,36,31,0.05)]">
+
+      <!-- BEGIN: MainHeader -->
+      <header class="w-full z-40 bg-[#F7F3EE]/95 lg:bg-[#F7F3EE]/90 backdrop-blur-md lg:backdrop-blur-xl sticky top-0">
+        <div class="h-16 lg:h-20 px-5 sm:px-6 lg:px-10 flex items-center justify-between">
+          <!-- Logo -->
+          <a class="flex items-center gap-2.5 lg:gap-3 group whitespace-nowrap" data-purpose="brand-logo" href="#">
+            <!-- Mobile leaf emblem -->
+            <div class="lg:hidden w-8 h-8 rounded-lg bg-[#B05C22]/15 flex items-center justify-center text-[#B05C22]">
+              <svg class="w-4 h-4 fill-current stroke-current stroke-1" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2L4 9.5C4 16 7.5 20.5 12 22C16.5 20.5 20 16 20 9.5L12 2Z" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                <path d="M12 22V8" stroke-linecap="round" stroke-width="2"></path>
+                <path d="M12 12L8 9" stroke-linecap="round" stroke-width="1.8"></path>
+                <path d="M12 15L16 12" stroke-linecap="round" stroke-width="1.8"></path>
+              </svg>
+            </div>
+            <!-- Desktop carpenter emblem -->
+            <div class="hidden lg:flex w-10 h-10 rounded-lg bg-[#f3e6dd] items-center justify-center text-[#914409] group-hover:bg-[#914409] group-hover:text-white transition-colors duration-200">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">carpenter</span>
+            </div>
+            <span class="font-heading font-bold lg:font-medium text-[18px] lg:text-[20px] text-[#362B23] lg:text-[#211A16] tracking-tight leading-none">Casa Nogal</span>
+          </a>
+
+          <!-- Nav + CTA -->
+          <div class="flex items-center gap-6 sm:gap-8">
+            <nav class="hidden md:flex items-center gap-6 sm:gap-8" aria-label="Navegación principal">
+              <a class="font-heading font-semibold text-[14px] tracking-[0.04em] text-[#554339] hover:text-[#211A16] transition-colors" href="#trabajos">Trabajos</a>
+              <a class="font-heading font-semibold text-[14px] tracking-[0.04em] text-[#554339] hover:text-[#211A16] transition-colors" href="#proceso">Proceso</a>
+            </nav>
+            <a class="bg-[#B05C22] hover:bg-[#984E1C] lg:hover:bg-[#914409] text-white font-heading font-semibold text-[14px] lg:tracking-[0.04em] px-4 lg:px-6 py-2 lg:py-2.5 rounded-lg shadow-sm lg:shadow-[0_2px_8px_rgba(176,92,34,0.18)] transition-all duration-150" data-purpose="header-cta-button" href="https://wa.me/524438692088" rel="noopener noreferrer" target="_blank">
+              Cotizar
+            </a>
+          </div>
+        </div>
+      </header>
+      <!-- END: MainHeader -->
+
+      <!-- BEGIN: MainContent -->
+      <main class="w-full flex-1 bg-[#F7F3EE]">
+        <div class="flex flex-col w-full">
+
+          <!-- SECCIÓN 1: HERO CON SECUENCIA PINNED AL HACER SCROLL -->
+          <section id="hero-track" class="hero-scroll-track relative w-full" data-purpose="hero-section">
+            <div id="hero-sticky" class="hero-sticky-stage w-full px-5 sm:px-6 lg:px-10 pt-1 pb-6 lg:py-8 lg:min-h-[calc(100vh-116px)] lg:flex lg:items-center">
+              <div class="w-full grid grid-cols-1 lg:grid-cols-[42%_1fr] gap-4 lg:gap-10 items-center">
+                <!-- Columna Izquierda -->
+                <div class="flex flex-col justify-center space-y-4 lg:space-y-8">
+                  <div class="space-y-3 lg:space-y-0">
+                    <h1 class="font-heading font-extrabold lg:font-semibold tracking-[-0.02em] text-[#362B23] lg:text-[#211A16] text-[40px] leading-[1.1] lg:text-[50px] xl:text-[58px] lg:leading-[1.08]">
+                      Muebles hechos<br>a su <span class="text-[#B05C22]">medida</span>
+                    </h1>
+                    <p class="text-[#6E655F] text-[16px] lg:text-[19px] xl:text-[20px] leading-relaxed lg:leading-[30px] max-w-md lg:pt-6">
+                      Diseñamos y fabricamos piezas para su espacio.
+                    </p>
+                  </div>
+
+                  <div class="lg:pt-2">
+                    <div class="magnetic-zone w-full sm:w-auto lg:p-3 lg:-m-3" data-magnetic-zone>
+                      <a class="magnetic-btn inline-flex items-center justify-center gap-2.5 lg:gap-3 w-full sm:w-auto bg-[#B05C22] hover:bg-[#984E1C] lg:hover:bg-[#964D1B] text-white font-semibold lg:font-heading lg:tracking-[0.04em] text-[16px] lg:text-[15px] py-3.5 px-6 lg:py-4 lg:px-9 rounded-xl lg:rounded-[8px] shadow-md lg:shadow-[0_4px_16px_rgba(176,92,34,0.22)] transition-colors duration-200 active:scale-[0.98]" data-magnetic-btn data-purpose="hero-whatsapp-button" href="https://wa.me/524438692088" rel="noopener noreferrer" target="_blank">
+                        <span class="magnetic-btn-inner">
+                          <!-- Ícono WhatsApp en línea -->
+                          <svg class="w-5 h-5 lg:w-[22px] lg:h-[22px] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+                          </svg>
+                          <span>Cotizar por WhatsApp</span>
+                          <svg class="w-4 h-4 ml-0.5 lg:hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+                          </svg>
+                          <span class="hidden lg:inline-block material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Columna Derecha: Contenedor con Arco + Canvas secuencia buró -->
+                <div class="flex justify-center lg:justify-end">
+                  <div class="w-full aspect-[4/5] max-h-[52svh] sm:aspect-[16/11] sm:max-h-[60vh] lg:aspect-auto lg:max-h-none lg:h-[min(68vh,560px)] hero-arch-frame overflow-hidden flex items-center justify-center relative border border-[#E6DFD6]/60 lg:border-0 shadow-sm lg:shadow-[0_12px_36px_-8px_rgba(43,36,31,0.06)]" data-purpose="hero-featured-image">
+                    <canvas id="buro-sequence-canvas" class="w-full h-full block" role="img" aria-label="Buró de madera a la medida en secuencia de desarmado"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECCIÓN 2: BARRA DE PROPOSICIÓN DE VALOR -->
+          <section class="w-full px-5 sm:px-6 lg:px-10 py-2 lg:py-6" data-purpose="value-propositions">
+            <div class="w-full bg-white rounded-2xl lg:rounded-[16px] shadow-sm lg:shadow-[0_10px_30px_-6px_rgba(43,36,31,0.06)] border border-[#E6DFD6]/50 lg:border-0 px-4 py-3 md:p-6 lg:p-8">
+              <div class="grid grid-cols-1 md:grid-cols-3 divide-y divide-[#E6DFD6] md:divide-y-0 md:gap-0">
+                <!-- Beneficio 1 -->
+                <div class="flex items-center gap-3 md:gap-4 py-2.5 first:pt-0 md:py-0 md:px-6 md:border-r border-[#E6DFD6]">
+                  <div class="w-9 h-9 md:w-12 md:h-12 rounded-lg md:rounded-full bg-[#F3EDE4] flex items-center justify-center shrink-0 text-[#B05C22]">
+                    <svg class="w-4 h-4 md:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 6h16M4 10h16M4 14h16M4 18h16M8 6v4M12 6v2M16 6v4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="hidden md:inline-block material-symbols-outlined text-[24px]" aria-hidden="true">straighten</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="font-heading font-bold md:font-medium text-[15px] md:text-[20px] md:leading-[28px] text-[#362B23] md:text-[#211A16] leading-snug md:leading-tight">A su medida</h3>
+                    <p class="text-[#6E655F] text-[13px] md:text-[14px] md:leading-[20px] md:mt-0.5">Diseño adaptado a cada rincón</p>
+                  </div>
+                </div>
+
+                <!-- Beneficio 2 -->
+                <div class="flex items-center gap-3 md:gap-4 py-2.5 md:py-0 md:px-6 md:border-r border-[#E6DFD6]">
+                  <div class="w-9 h-9 md:w-12 md:h-12 rounded-lg md:rounded-full bg-[#F3EDE4] flex items-center justify-center shrink-0 text-[#B05C22]">
+                    <svg class="w-4 h-4 md:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 10h.01M12 10h.01M16 10h.01M7 16l-4 4V6a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H7z" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="hidden md:inline-block material-symbols-outlined text-[24px]" aria-hidden="true">forum</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="font-heading font-bold md:font-medium text-[15px] md:text-[20px] md:leading-[28px] text-[#362B23] md:text-[#211A16] leading-snug md:leading-tight">Atención por WhatsApp</h3>
+                    <p class="text-[#6E655F] text-[13px] md:text-[14px] md:leading-[20px] md:mt-0.5">Trato directo y asesoría rápida</p>
+                  </div>
+                </div>
+
+                <!-- Beneficio 3 -->
+                <div class="flex items-center gap-3 md:gap-4 py-2.5 last:pb-0 md:py-0 md:px-6">
+                  <div class="w-9 h-9 md:w-12 md:h-12 rounded-lg md:rounded-full bg-[#F3EDE4] flex items-center justify-center shrink-0 text-[#B05C22]">
+                    <svg class="w-4 h-4 md:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="hidden md:inline-block material-symbols-outlined text-[24px]" aria-hidden="true">request_quote</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="font-heading font-bold md:font-medium text-[15px] md:text-[20px] md:leading-[28px] text-[#362B23] md:text-[#211A16] leading-snug md:leading-tight">Cotización por proyecto</h3>
+                    <p class="text-[#6E655F] text-[13px] md:text-[14px] md:leading-[20px] md:mt-0.5">Presupuesto claro y transparente</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECCIÓN 3: NUESTROS TRABAJOS -->
+          <section class="w-full px-5 sm:px-6 lg:px-10 pt-8 pb-8 lg:py-20 scroll-mt-20 lg:scroll-mt-24" data-purpose="our-works-section" id="trabajos">
+            <!-- Encabezado con líneas laterales sutiles -->
+            <div class="flex items-center justify-center gap-3 lg:gap-4 mb-5 lg:mb-14">
+              <div class="h-px lg:h-[1.5px] bg-[#E6DFD6] lg:bg-[#A69B91] flex-grow max-w-[40px] lg:w-[28px] lg:flex-grow-0"></div>
+              <h2 class="font-heading font-bold lg:font-semibold text-[22px] lg:text-[32px] lg:leading-[40px] text-[#362B23] lg:text-[#211A16] text-center tracking-tight">Nuestros trabajos</h2>
+              <div class="h-px lg:h-[1.5px] bg-[#E6DFD6] lg:bg-[#A69B91] flex-grow max-w-[40px] lg:w-[28px] lg:flex-grow-0"></div>
+            </div>
+
+            <!-- Cuadrícula de 4 tarjetas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-5 lg:mb-10">
+              <!-- Tarjeta 1: Cocinas -->
+              <div class="comet-perspective">
+                <article class="comet-card bg-white rounded-[14px] p-3 shadow-sm lg:shadow-[0_8px_30px_-4px_rgba(43,36,31,0.05)] border border-[#E6DFD6]/60 lg:border-0 transition-shadow duration-300 flex flex-col" data-purpose="work-card">
+                  <div class="comet-card-media w-full rounded-xl lg:rounded-[10px] overflow-hidden aspect-[16/10] lg:aspect-[4/3] bg-[#EFE9DF] lg:bg-[#EAE6DF] mb-3 lg:mb-0">
+                    <img alt="Cocina integral de madera nogal" class="w-full h-full object-cover" src="imagenes/cocina.jpeg">
+                  </div>
+                  <div class="comet-card-caption px-1 pb-1 lg:pt-4 lg:pb-2 lg:px-1.5 flex flex-col">
+                    <p class="font-heading font-bold lg:font-semibold text-[15px] lg:text-[14px] lg:tracking-[0.04em] text-[#362B23] lg:text-[#211A16] text-center lg:text-left lg:mt-1">
+                      Cocinas desde <span class="text-[#B05C22] font-bold">$28,000 MXN</span>
+                    </p>
+                  </div>
+                  <div class="comet-glare" aria-hidden="true"></div>
+                </article>
+              </div>
+
+              <!-- Tarjeta 2: Clósets -->
+              <div class="comet-perspective">
+                <article class="comet-card bg-white rounded-[14px] p-3 shadow-sm lg:shadow-[0_8px_30px_-4px_rgba(43,36,31,0.05)] border border-[#E6DFD6]/60 lg:border-0 transition-shadow duration-300 flex flex-col" data-purpose="work-card">
+                  <div class="comet-card-media w-full rounded-xl lg:rounded-[10px] overflow-hidden aspect-[16/10] lg:aspect-[4/3] bg-[#EFE9DF] lg:bg-[#EAE6DF] mb-3 lg:mb-0">
+                    <img alt="Clóset de madera a medida" class="w-full h-full object-cover" src="imagenes/closet%20abierto.jpeg">
+                  </div>
+                  <div class="comet-card-caption px-1 pb-1 lg:pt-4 lg:pb-2 lg:px-1.5 flex flex-col">
+                    <p class="font-heading font-bold lg:font-semibold text-[15px] lg:text-[14px] lg:tracking-[0.04em] text-[#362B23] lg:text-[#211A16] text-center lg:text-left lg:mt-1">
+                      Clósets desde <span class="text-[#B05C22] font-bold">$12,000 MXN</span>
+                    </p>
+                  </div>
+                  <div class="comet-glare" aria-hidden="true"></div>
+                </article>
+              </div>
+
+              <!-- Tarjeta 3: Puertas -->
+              <div class="comet-perspective">
+                <article class="comet-card bg-white rounded-[14px] p-3 shadow-sm lg:shadow-[0_8px_30px_-4px_rgba(43,36,31,0.05)] border border-[#E6DFD6]/60 lg:border-0 transition-shadow duration-300 flex flex-col" data-purpose="work-card">
+                  <div class="comet-card-media w-full rounded-xl lg:rounded-[10px] overflow-hidden aspect-[16/10] lg:aspect-[4/3] bg-[#EFE9DF] lg:bg-[#EAE6DF] mb-3 lg:mb-0">
+                    <img alt="Puerta de herrería y madera moderna" class="w-full h-full object-cover" src="imagenes/puerta%20herreria.jpeg">
+                  </div>
+                  <div class="comet-card-caption px-1 pb-1 lg:pt-4 lg:pb-2 lg:px-1.5 flex flex-col">
+                    <p class="font-heading font-bold lg:font-semibold text-[15px] lg:text-[14px] lg:tracking-[0.04em] text-[#362B23] lg:text-[#211A16] text-center lg:text-left lg:mt-1">
+                      Puertas desde <span class="text-[#B05C22] font-bold">$4,500 MXN</span>
+                    </p>
+                  </div>
+                  <div class="comet-glare" aria-hidden="true"></div>
+                </article>
+              </div>
+
+              <!-- Tarjeta 4: Carpintería -->
+              <div class="comet-perspective">
+                <article class="comet-card bg-white rounded-[14px] p-3 shadow-sm lg:shadow-[0_8px_30px_-4px_rgba(43,36,31,0.05)] border border-[#E6DFD6]/60 lg:border-0 transition-shadow duration-300 flex flex-col" data-purpose="work-card">
+                  <div class="comet-card-media w-full rounded-xl lg:rounded-[10px] overflow-hidden aspect-[16/10] lg:aspect-[4/3] bg-[#EFE9DF] lg:bg-[#EAE6DF] mb-3 lg:mb-0">
+                    <img alt="Detalle de ensamble y cajonería artesanal" class="w-full h-full object-cover" src="imagenes/cajon.jpeg">
+                  </div>
+                  <div class="comet-card-caption px-1 pb-1 lg:pt-4 lg:pb-2 lg:px-1.5 flex flex-col">
+                    <p class="font-heading font-bold lg:font-semibold text-[15px] lg:text-[14px] lg:tracking-[0.04em] text-[#362B23] lg:text-[#211A16] text-center lg:text-left lg:mt-1">
+                      Carpintería desde <span class="text-[#B05C22] font-bold">$3,500 MXN</span>
+                    </p>
+                  </div>
+                  <div class="comet-glare" aria-hidden="true"></div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Leyenda y botón píldora -->
+            <div class="flex flex-col items-center space-y-5 lg:space-y-6 pt-1 lg:pt-0">
+              <p class="text-[#6E655F] text-[13px] lg:text-[14px] text-center px-4 lg:px-0 max-w-xl leading-normal">
+                Precios de ejemplo. El precio final depende de medidas y materiales.
+              </p>
+              <div class="magnetic-zone lg:p-3 lg:-m-3" data-magnetic-zone>
+                <a class="magnetic-btn inline-flex items-center justify-center gap-2 lg:gap-2.5 bg-[#362B23] hover:bg-black lg:hover:bg-[#231A12] text-white text-[15px] lg:text-[14px] lg:font-heading font-semibold lg:tracking-[0.04em] px-6 lg:px-9 py-3.5 rounded-full shadow-sm lg:shadow-[0_4px_16px_rgba(54,43,35,0.18)] transition-colors duration-200 active:scale-[0.98]" data-magnetic-btn data-purpose="section-quote-pill" href="https://wa.me/524438692088" rel="noopener noreferrer" target="_blank">
+                  <span class="magnetic-btn-inner">
+                    <svg class="w-4 h-4 stroke-[2] lg:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.828 2.828a2 2 0 01-2.828 0L3 13.828a2 2 0 010-2.828l2.828-2.828a2 2 0 012.828 0L12 11.414z" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block material-symbols-outlined text-[18px]" aria-hidden="true">design_services</span>
+                    <span>Cotizar mi proyecto</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECCIÓN 4: BANNER OLIVA "CÓMO TRABAJAMOS" -->
+          <section class="w-full px-5 sm:px-6 lg:px-10 pb-8 lg:pb-20 scroll-mt-20 lg:scroll-mt-24" data-purpose="how-it-works-banner" id="proceso">
+            <div class="w-full bg-[#48543C] text-white rounded-[20px] p-6 sm:p-10 lg:p-12 shadow-md lg:shadow-[0_16px_40px_-8px_rgba(72,84,60,0.25)]">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                <!-- Izquierda -->
+                <div class="lg:col-span-5 flex flex-col space-y-2 lg:space-y-4">
+                  <h2 class="font-heading font-bold lg:font-semibold text-[24px] lg:text-[32px] lg:leading-[40px] text-white leading-tight tracking-tight">
+                    Cómo trabajamos
+                  </h2>
+                  <p class="lg:hidden text-white/80 text-[15px] leading-relaxed">
+                    Del primer contacto a la instalación en su espacio. Acompañamos cada detalle con precisión milimétrica.
+                  </p>
+                  <p class="hidden lg:block text-[16px] text-[#D7E4C5]/90 leading-relaxed pt-1">
+                    Acompañamos cada proyecto desde el trazo inicial hasta la instalación final en Morelia. Cada pieza se conceptualiza para armonizar con la arquitectura de su espacio, garantizando precisión milimétrica y maderas seleccionadas con curado adecuado.
+                  </p>
+                </div>
+
+                <!-- Derecha: 3 pasos -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <!-- Paso 1: Medición -->
+                  <div class="bg-white text-[#362B23] lg:text-[#211A16] rounded-2xl lg:rounded-[14px] p-3.5 lg:p-3 shadow-sm lg:shadow-md flex sm:flex-col items-center sm:items-stretch gap-3.5 sm:gap-0" data-purpose="process-step-1">
+                    <div class="lens-container relative w-20 h-20 sm:w-full sm:h-auto sm:aspect-[4/3] rounded-xl lg:rounded-[10px] overflow-hidden shrink-0 bg-[#EFE9DF] lg:bg-[#EAE6DF]" data-lens>
+                      <img alt="Toma de medidas para mueble" class="w-full h-full object-cover" src="imagenes/closet%20abierto.jpeg">
+                      <div class="lens-magnifier" aria-hidden="true">
+                        <img alt="" class="lens-magnifier-img" src="imagenes/closet%20abierto.jpeg">
+                      </div>
+                      <div class="lens-ring" aria-hidden="true"></div>
+                      <span class="absolute z-10 top-1.5 left-1.5 sm:top-2 sm:left-2 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#48543C] text-white font-heading text-[11px] sm:text-[12px] font-bold sm:font-semibold flex items-center justify-center shadow sm:shadow-sm">
+                        1
+                      </span>
+                    </div>
+                    <div class="pr-2 sm:pr-1 sm:pt-3 sm:pb-1 sm:px-1 flex flex-col">
+                      <h4 class="font-heading font-bold sm:font-semibold text-[16px] sm:text-[17px] text-[#362B23] lg:text-[#211A16] leading-tight">Medición</h4>
+                      <p class="text-[#6E655F] text-[13px] sm:text-[14px] leading-snug mt-0.5 sm:mt-1">
+                        <span class="lg:hidden">Tomamos las medidas exactas de su espacio.</span>
+                        <span class="hidden lg:inline">Tomamos las medidas.</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Paso 2: Diseño -->
+                  <div class="bg-white text-[#362B23] lg:text-[#211A16] rounded-2xl lg:rounded-[14px] p-3.5 lg:p-3 shadow-sm lg:shadow-md flex sm:flex-col items-center sm:items-stretch gap-3.5 sm:gap-0" data-purpose="process-step-2">
+                    <div class="lens-container relative w-20 h-20 sm:w-full sm:h-auto sm:aspect-[4/3] rounded-xl lg:rounded-[10px] overflow-hidden shrink-0 bg-[#EFE9DF] lg:bg-[#EAE6DF]" data-lens>
+                      <img alt="Definición de materiales y diseño" class="w-full h-full object-cover" src="imagenes/cajon.jpeg">
+                      <div class="lens-magnifier" aria-hidden="true">
+                        <img alt="" class="lens-magnifier-img" src="imagenes/cajon.jpeg">
+                      </div>
+                      <div class="lens-ring" aria-hidden="true"></div>
+                      <span class="absolute z-10 top-1.5 left-1.5 sm:top-2 sm:left-2 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#48543C] text-white font-heading text-[11px] sm:text-[12px] font-bold sm:font-semibold flex items-center justify-center shadow sm:shadow-sm">
+                        2
+                      </span>
+                    </div>
+                    <div class="pr-2 sm:pr-1 sm:pt-3 sm:pb-1 sm:px-1 flex flex-col">
+                      <h4 class="font-heading font-bold sm:font-semibold text-[16px] sm:text-[17px] text-[#362B23] lg:text-[#211A16] leading-tight">Diseño</h4>
+                      <p class="text-[#6E655F] text-[13px] sm:text-[14px] leading-snug mt-0.5 sm:mt-1">
+                        <span class="lg:hidden">Definimos materiales, herrajes y acabados.</span>
+                        <span class="hidden lg:inline">Definimos materiales y acabados.</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Paso 3: Instalación -->
+                  <div class="bg-white text-[#362B23] lg:text-[#211A16] rounded-2xl lg:rounded-[14px] p-3.5 lg:p-3 shadow-sm lg:shadow-md flex sm:flex-col items-center sm:items-stretch gap-3.5 sm:gap-0" data-purpose="process-step-3">
+                    <div class="lens-container relative w-20 h-20 sm:w-full sm:h-auto sm:aspect-[4/3] rounded-xl lg:rounded-[10px] overflow-hidden shrink-0 bg-[#EFE9DF] lg:bg-[#EAE6DF]" data-lens>
+                      <img alt="Instalación final del mueble" class="w-full h-full object-cover" src="imagenes/cocina.jpeg">
+                      <div class="lens-magnifier" aria-hidden="true">
+                        <img alt="" class="lens-magnifier-img" src="imagenes/cocina.jpeg">
+                      </div>
+                      <div class="lens-ring" aria-hidden="true"></div>
+                      <span class="absolute z-10 top-1.5 left-1.5 sm:top-2 sm:left-2 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#48543C] text-white font-heading text-[11px] sm:text-[12px] font-bold sm:font-semibold flex items-center justify-center shadow sm:shadow-sm">
+                        3
+                      </span>
+                    </div>
+                    <div class="pr-2 sm:pr-1 sm:pt-3 sm:pb-1 sm:px-1 flex flex-col">
+                      <h4 class="font-heading font-bold sm:font-semibold text-[16px] sm:text-[17px] text-[#362B23] lg:text-[#211A16] leading-tight">Instalación</h4>
+                      <p class="text-[#6E655F] text-[13px] sm:text-[14px] leading-snug mt-0.5 sm:mt-1">
+                        <span class="lg:hidden">Colocamos y ajustamos su mueble a la perfección.</span>
+                        <span class="hidden lg:inline">Colocamos su mueble.</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+      <!-- END: MainContent -->
+
+      <!-- BEGIN: MainFooter -->
+      <footer class="w-full bg-[#F7F3EE] px-6 pt-6 pb-10 sm:px-10 md:py-10 border-t border-[#E6DFD6] md:border-t-0" data-purpose="site-footer">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 md:gap-6 text-[#6E655F] text-[14px]">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-6">
+            <a class="inline-flex items-center gap-2 text-[#362B23] md:text-[#211A16] hover:text-[#B05C22] font-medium md:font-heading md:font-semibold md:tracking-[0.04em] transition-colors" href="https://wa.me/524438692088" rel="noopener noreferrer" target="_blank">
+              <svg class="w-4 h-4 text-[#B05C22] flex-shrink-0 md:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span class="hidden md:inline-block material-symbols-outlined text-[#914409] text-[20px]" aria-hidden="true">chat</span>
+              <span>WhatsApp: +52 443 869 2088</span>
+            </a>
+            <div class="flex items-center gap-2 md:text-[#554339] md:text-[16px]">
+              <svg class="w-4 h-4 text-[#6E655F] flex-shrink-0 md:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span class="hidden md:inline-block material-symbols-outlined text-[#566249] text-[20px]" aria-hidden="true">location_on</span>
+              <span>Morelia, Michoacán</span>
+            </div>
+          </div>
+
+          <div class="w-full md:w-auto md:max-w-md pt-3 border-t border-[#E6DFD6]/60 md:pt-0 md:border-t-0 text-left md:text-right">
+            <p class="text-[13px] md:text-[14px] leading-relaxed text-[#6E655F]/80 md:text-[#554339]">
+              Sitio de demostración diseñado por Oswaldo. Negocio ficticio. Imágenes creadas con IA.
+            </p>
+          </div>
+        </div>
+      </footer>
+      <!-- END: MainFooter -->
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const FRAME_COUNT = 60;
+      const track = document.getElementById('hero-track');
+      const sticky = document.getElementById('hero-sticky');
+      const canvas = document.getElementById('buro-sequence-canvas');
+      if (!canvas || !track || !sticky) return;
+
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const topStripCanvas = document.createElement('canvas');
+      topStripCanvas.width = 24;
+      topStripCanvas.height = 1;
+      const topStripCtx = topStripCanvas.getContext('2d');
+      const botStripCanvas = document.createElement('canvas');
+      botStripCanvas.width = 24;
+      botStripCanvas.height = 1;
+      const botStripCtx = botStripCanvas.getContext('2d');
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const frames = new Array(FRAME_COUNT);
+      let currentFrameIndex = 0;
+      let lastDrawnIndex = -1;
+      let rafScheduled = false;
+
+      function frameSrc(index) {
+        const num = String(index + 1).padStart(3, '0');
+        return 'secuencia-buro/ezgif-frame-' + num + '.jpg';
+      }
+
+      function isReady(img) {
+        return img && img.complete && img.naturalWidth > 0;
+      }
+
+      function findNearestLoaded(targetIndex) {
+        if (isReady(frames[targetIndex])) return targetIndex;
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          if (targetIndex - offset >= 0 && isReady(frames[targetIndex - offset])) {
+            return targetIndex - offset;
+          }
+          if (targetIndex + offset < FRAME_COUNT && isReady(frames[targetIndex + offset])) {
+            return targetIndex + offset;
+          }
+        }
+        return -1;
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = Math.round(rect.width * dpr);
+        const targetH = Math.round(rect.height * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+          lastDrawnIndex = -1;
+          drawFrame(currentFrameIndex);
+        }
+      }
+
+      function drawFrame(index) {
+        const idx = findNearestLoaded(index);
+        if (idx === -1 || !ctx || !canvas.width || !canvas.height) return;
+        if (idx === lastDrawnIndex) return;
+
+        const img = frames[idx];
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+
+        const scale = Math.min(cw / iw, ch / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (cw - dw) / 2;
+        const dy = (ch - dh) / 2;
+
+        // Igualar el fondo usando dos muestras suavizadas separadas (24x1) de los bordes superior e inferior
+        // para evitar mezcla bilineal entre filas y eliminar cualquier costura o bandeo JPEG.
+        ctx.fillStyle = '#EFE9DD';
+        ctx.fillRect(0, 0, cw, ch);
+
+        if (topStripCtx && botStripCtx && (dy > 0 || dx > 0)) {
+          topStripCtx.imageSmoothingEnabled = true;
+          topStripCtx.imageSmoothingQuality = 'high';
+          topStripCtx.clearRect(0, 0, 24, 1);
+          topStripCtx.drawImage(img, 0, 0, iw, 6, 0, 0, 24, 1);
+
+          botStripCtx.imageSmoothingEnabled = true;
+          botStripCtx.imageSmoothingQuality = 'high';
+          botStripCtx.clearRect(0, 0, 24, 1);
+          botStripCtx.drawImage(img, 0, ih - 6, iw, 6, 0, 0, 24, 1);
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          if (dy > 0) {
+            ctx.drawImage(topStripCanvas, 0, 0, 24, 1, 0, 0, cw, Math.ceil(dy) + 14);
+            ctx.drawImage(botStripCanvas, 0, 0, 24, 1, 0, Math.floor(dy + dh) - 14, cw, Math.ceil(ch - (dy + dh)) + 15);
+          }
+        }
+
+        ctx.drawImage(img, dx, dy, dw, dh);
+
+        // Difuminado sutil de 14px en bordes superior/inferior cuando hay margen vertical para unión invisible
+        if (topStripCtx && botStripCtx && dy > 0) {
+          const feather = Math.min(18, Math.floor(dh * 0.08));
+          for (let s = 0; s < feather; s++) {
+            const alpha = (feather - s) / feather;
+            ctx.save();
+            ctx.globalAlpha = alpha * alpha;
+            ctx.drawImage(topStripCanvas, 0, 0, 24, 1, 0, Math.floor(dy) + s, cw, 1);
+            ctx.drawImage(botStripCanvas, 0, 0, 24, 1, 0, Math.ceil(dy + dh) - 1 - s, cw, 1);
+            ctx.restore();
+          }
+        }
+        lastDrawnIndex = idx;
+      }
+
+      function computeProgress() {
+        if (reducedMotionQuery.matches) return 0;
+        const trackRect = track.getBoundingClientRect();
+        const stickyTop = parseFloat(window.getComputedStyle(sticky).top) || 0;
+        const scrollable = track.offsetHeight - sticky.offsetHeight;
+        if (scrollable <= 0) return 0;
+        const raw = (stickyTop - trackRect.top) / scrollable;
+        return Math.max(0, Math.min(1, raw));
+      }
+
+      function updateOnScroll() {
+        rafScheduled = false;
+        const progress = computeProgress();
+        const nextIndex = Math.round(progress * (FRAME_COUNT - 1));
+        currentFrameIndex = nextIndex;
+        drawFrame(nextIndex);
+      }
+
+      function requestUpdate() {
+        if (!rafScheduled) {
+          rafScheduled = true;
+          window.requestAnimationFrame(updateOnScroll);
+        }
+      }
+
+      function preloadFrames() {
+        // Priorizar el primer cuadro para despliegue inmediato
+        const firstImg = new Image();
+        firstImg.decoding = 'async';
+        firstImg.onload = function () {
+          if (currentFrameIndex === 0 || lastDrawnIndex === -1) {
+            lastDrawnIndex = -1;
+            drawFrame(currentFrameIndex);
+          }
+        };
+        firstImg.src = frameSrc(0);
+        frames[0] = firstImg;
+
+        for (let i = 1; i < FRAME_COUNT; i++) {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = function () {
+            if (i === currentFrameIndex) {
+              lastDrawnIndex = -1;
+              drawFrame(currentFrameIndex);
+            }
+          };
+          img.src = frameSrc(i);
+          frames[i] = img;
+        }
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(resizeCanvas);
+        ro.observe(canvas);
+      } else {
+        window.addEventListener('resize', resizeCanvas);
+      }
+
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate, { passive: true });
+
+      if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', function () {
+          currentFrameIndex = reducedMotionQuery.matches ? 0 : Math.round(computeProgress() * (FRAME_COUNT - 1));
+          lastDrawnIndex = -1;
+          drawFrame(currentFrameIndex);
+        });
+      }
+
+      preloadFrames();
+      resizeCanvas();
+      updateOnScroll();
+    })();
+
+    (function () {
+      const cards = document.querySelectorAll('.comet-card');
+      if (!cards.length) return;
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const DESKTOP_ROTATE = 15;
+      const DESKTOP_TRANSLATE = 16;
+      const DESKTOP_SCALE = 1.02;
+      const TOUCH_ROTATE = 8;
+      const TOUCH_TRANSLATE = 6;
+      const TOUCH_SCALE = 0.985;
+      const LERP = 0.18;
+
+      cards.forEach(function (card) {
+        const state = {
+          rx: 0, ry: 0, tx: 0, ty: 0, sc: 1,
+          trx: 0, try: 0, ttx: 0, tty: 0, tsc: 1,
+          gx: 50, gy: 50, tgx: 50, tgy: 50,
+          rafId: 0,
+          touchActive: false,
+          touchStartX: 0,
+          touchStartY: 0,
+          releaseTimer: 0
+        };
+
+        function applyTransform() {
+          if (reducedMotionQuery.matches) {
+            card.style.transform = '';
+            card.classList.remove('is-tilting');
+            return;
+          }
+          card.style.transform =
+            'translate3d(' + state.tx.toFixed(2) + 'px, ' + state.ty.toFixed(2) + 'px, 0) ' +
+            'rotateX(' + state.rx.toFixed(2) + 'deg) ' +
+            'rotateY(' + state.ry.toFixed(2) + 'deg) ' +
+            'scale3d(' + state.sc.toFixed(4) + ', ' + state.sc.toFixed(4) + ', 1)';
+          card.style.setProperty('--glare-x', state.gx.toFixed(1) + '%');
+          card.style.setProperty('--glare-y', state.gy.toFixed(1) + '%');
+        }
+
+        function tick() {
+          state.rx += (state.trx - state.rx) * LERP;
+          state.ry += (state.try - state.ry) * LERP;
+          state.tx += (state.ttx - state.tx) * LERP;
+          state.ty += (state.tty - state.ty) * LERP;
+          state.sc += (state.tsc - state.sc) * LERP;
+          state.gx += (state.tgx - state.gx) * LERP;
+          state.gy += (state.tgy - state.gy) * LERP;
+
+          applyTransform();
+
+          const settled =
+            Math.abs(state.trx - state.rx) < 0.02 &&
+            Math.abs(state.try - state.ry) < 0.02 &&
+            Math.abs(state.ttx - state.tx) < 0.05 &&
+            Math.abs(state.tty - state.ty) < 0.05 &&
+            Math.abs(state.tsc - state.sc) < 0.0005;
+
+          if (!settled) {
+            state.rafId = window.requestAnimationFrame(tick);
+          } else {
+            state.rx = state.trx;
+            state.ry = state.try;
+            state.tx = state.ttx;
+            state.ty = state.tty;
+            state.sc = state.tsc;
+            state.gx = state.tgx;
+            state.gy = state.tgy;
+            applyTransform();
+            state.rafId = 0;
+            if (state.trx === 0 && state.try === 0 && state.tsc === 1) {
+              card.style.transform = '';
+              card.classList.remove('is-tilting');
+            }
+          }
+        }
+
+        function startLoop() {
+          if (!state.rafId) {
+            state.rafId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        function setTargetFromPointer(clientX, clientY, maxRot, maxTrans, scale, glareOpacity) {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const xNorm = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+          const yNorm = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+
+          state.trx = -yNorm * 2 * maxRot;
+          state.try = xNorm * 2 * maxRot;
+          state.ttx = xNorm * 2 * maxTrans;
+          state.tty = yNorm * 2 * maxTrans;
+          state.tsc = scale;
+          state.tgx = (xNorm + 0.5) * 100;
+          state.tgy = (yNorm + 0.5) * 100;
+
+          card.style.setProperty('--glare-opacity', String(glareOpacity));
+          card.classList.add('is-tilting');
+          startLoop();
+        }
+
+        function resetCard() {
+          state.touchActive = false;
+          state.trx = 0;
+          state.try = 0;
+          state.ttx = 0;
+          state.tty = 0;
+          state.tsc = 1;
+          state.tgx = 50;
+          state.tgy = 50;
+          card.classList.remove('is-tilting');
+          startLoop();
+        }
+
+        card.addEventListener('pointerenter', function (e) {
+          if (reducedMotionQuery.matches || e.pointerType === 'touch') return;
+          setTargetFromPointer(e.clientX, e.clientY, DESKTOP_ROTATE, DESKTOP_TRANSLATE, DESKTOP_SCALE, 0.7);
+        });
+
+        card.addEventListener('pointermove', function (e) {
+          if (reducedMotionQuery.matches) return;
+          if (e.pointerType === 'touch') {
+            if (!state.touchActive) return;
+            const movedY = Math.abs(e.clientY - state.touchStartY);
+            const movedX = Math.abs(e.clientX - state.touchStartX);
+            if (movedY > 8 || movedX > 8) {
+              // Cancelar suavemente si el usuario está haciendo scroll o deslizando
+              resetCard();
+            }
+            return;
+          }
+          setTargetFromPointer(e.clientX, e.clientY, DESKTOP_ROTATE, DESKTOP_TRANSLATE, DESKTOP_SCALE, 0.7);
+        });
+
+        card.addEventListener('pointerleave', function (e) {
+          if (e.pointerType === 'touch') return;
+          resetCard();
+        });
+
+        card.addEventListener('pointerdown', function (e) {
+          if (reducedMotionQuery.matches || e.pointerType !== 'touch') return;
+          if (state.releaseTimer) {
+            window.clearTimeout(state.releaseTimer);
+            state.releaseTimer = 0;
+          }
+          state.touchActive = true;
+          state.touchStartX = e.clientX;
+          state.touchStartY = e.clientY;
+          setTargetFromPointer(e.clientX, e.clientY, TOUCH_ROTATE, TOUCH_TRANSLATE, TOUCH_SCALE, 0.5);
+        }, { passive: true });
+
+        card.addEventListener('pointerup', function (e) {
+          if (e.pointerType !== 'touch' || !state.touchActive) return;
+          state.releaseTimer = window.setTimeout(resetCard, 140);
+        }, { passive: true });
+
+        card.addEventListener('pointercancel', function (e) {
+          if (e.pointerType === 'touch') resetCard();
+        }, { passive: true });
+
+        window.addEventListener('scroll', function () {
+          if (state.touchActive) resetCard();
+        }, { passive: true });
+
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener('change', function () {
+            if (reducedMotionQuery.matches) {
+              if (state.rafId) {
+                window.cancelAnimationFrame(state.rafId);
+                state.rafId = 0;
+              }
+              state.rx = state.ry = state.tx = state.ty = 0;
+              state.trx = state.try = state.ttx = state.tty = 0;
+              state.sc = state.tsc = 1;
+              card.style.transform = '';
+              card.classList.remove('is-tilting');
+            }
+          });
+        }
+      });
+    })();
+
+    (function () {
+      const zones = document.querySelectorAll('[data-magnetic-zone]');
+      if (!zones.length) return;
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const LERP = 0.2;
+
+      zones.forEach(function (zone) {
+        const btn = zone.querySelector('[data-magnetic-btn]');
+        if (!btn) return;
+        const inner = btn.querySelector('.magnetic-btn-inner');
+        const state = { x: 0, y: 0, tx: 0, ty: 0, rafId: 0 };
+
+        function apply() {
+          if (reducedMotionQuery.matches || !finePointerQuery.matches) {
+            btn.style.transform = '';
+            if (inner) inner.style.transform = '';
+            return;
+          }
+          btn.style.transform = 'translate3d(' + state.x.toFixed(2) + 'px, ' + state.y.toFixed(2) + 'px, 0)';
+          if (inner) {
+            inner.style.transform = 'translate3d(' + (state.x * 0.35).toFixed(2) + 'px, ' + (state.y * 0.35).toFixed(2) + 'px, 0)';
+          }
+        }
+
+        function tick() {
+          state.x += (state.tx - state.x) * LERP;
+          state.y += (state.ty - state.y) * LERP;
+          apply();
+
+          if (Math.abs(state.tx - state.x) > 0.05 || Math.abs(state.ty - state.y) > 0.05) {
+            state.rafId = window.requestAnimationFrame(tick);
+          } else {
+            state.x = state.tx;
+            state.y = state.ty;
+            apply();
+            state.rafId = 0;
+            if (state.tx === 0 && state.ty === 0) {
+              btn.style.transform = '';
+              if (inner) inner.style.transform = '';
+            }
+          }
+        }
+
+        function startLoop() {
+          if (!state.rafId) {
+            state.rafId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        zone.addEventListener('pointermove', function (e) {
+          if (reducedMotionQuery.matches || !finePointerQuery.matches || e.pointerType === 'touch') return;
+          const rect = btn.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          state.tx = Math.max(-12, Math.min(12, dx * 0.28));
+          state.ty = Math.max(-8, Math.min(8, dy * 0.28));
+          startLoop();
+        });
+
+        zone.addEventListener('pointerleave', function () {
+          state.tx = 0;
+          state.ty = 0;
+          startLoop();
+        });
+
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener('change', function () {
+            if (reducedMotionQuery.matches) {
+              if (state.rafId) {
+                window.cancelAnimationFrame(state.rafId);
+                state.rafId = 0;
+              }
+              state.x = state.y = state.tx = state.ty = 0;
+              btn.style.transform = '';
+              if (inner) inner.style.transform = '';
+            }
+          });
+        }
+      });
+    })();
+
+    (function () {
+      const containers = document.querySelectorAll('[data-lens]');
+      if (!containers.length) return;
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const LERP = 0.25;
+
+      containers.forEach(function (container) {
+        const magnifier = container.querySelector('.lens-magnifier');
+        if (!magnifier) return;
+
+        const state = {
+          x: 0, y: 0, tx: 0, ty: 0,
+          active: false,
+          rafId: 0,
+          touchActive: false,
+          touchStartX: 0,
+          touchStartY: 0,
+          hideTimer: 0
+        };
+
+        function apply() {
+          container.style.setProperty('--lens-x', state.x.toFixed(1) + 'px');
+          container.style.setProperty('--lens-y', state.y.toFixed(1) + 'px');
+        }
+
+        function tick() {
+          state.x += (state.tx - state.x) * LERP;
+          state.y += (state.ty - state.y) * LERP;
+          apply();
+
+          if (state.active && (Math.abs(state.tx - state.x) > 0.25 || Math.abs(state.ty - state.y) > 0.25)) {
+            state.rafId = window.requestAnimationFrame(tick);
+          } else {
+            state.x = state.tx;
+            state.y = state.ty;
+            apply();
+            state.rafId = 0;
+          }
+        }
+
+        function activate(clientX, clientY, zoom, snap) {
+          if (reducedMotionQuery.matches) return;
+          const rect = container.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+          const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+          const radius = Math.max(26, Math.min(54, rect.width * 0.34));
+
+          container.style.setProperty('--lens-r', radius.toFixed(1) + 'px');
+          container.style.setProperty('--lens-zoom', String(zoom));
+
+          state.tx = x;
+          state.ty = y;
+          if (snap || !state.active) {
+            state.x = x;
+            state.y = y;
+            apply();
+          }
+          state.active = true;
+          magnifier.classList.add('is-active');
+          container.classList.add('is-lens-active');
+          if (!snap && !state.rafId) {
+            state.rafId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        function deactivate() {
+          state.active = false;
+          state.touchActive = false;
+          if (state.hideTimer) {
+            window.clearTimeout(state.hideTimer);
+            state.hideTimer = 0;
+          }
+          if (state.rafId) {
+            window.cancelAnimationFrame(state.rafId);
+            state.rafId = 0;
+          }
+          magnifier.classList.remove('is-active');
+          container.classList.remove('is-lens-active');
+        }
+
+        container.addEventListener('pointerenter', function (e) {
+          if (e.pointerType === 'touch') return;
+          activate(e.clientX, e.clientY, 1.85, true);
+        });
+
+        container.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch') {
+            if (!state.touchActive) return;
+            if (Math.abs(e.clientY - state.touchStartY) > 8 || Math.abs(e.clientX - state.touchStartX) > 8) {
+              deactivate();
+            }
+            return;
+          }
+          activate(e.clientX, e.clientY, 1.85, false);
+        });
+
+        container.addEventListener('pointerleave', function (e) {
+          if (e.pointerType === 'touch') return;
+          deactivate();
+        });
+
+        container.addEventListener('pointerdown', function (e) {
+          if (reducedMotionQuery.matches || e.pointerType !== 'touch') return;
+          if (state.hideTimer) {
+            window.clearTimeout(state.hideTimer);
+            state.hideTimer = 0;
+          }
+          state.touchActive = true;
+          state.touchStartX = e.clientX;
+          state.touchStartY = e.clientY;
+          activate(e.clientX, e.clientY, 1.65, true);
+        }, { passive: true });
+
+        container.addEventListener('pointerup', function (e) {
+          if (e.pointerType !== 'touch' || !state.touchActive) return;
+          state.hideTimer = window.setTimeout(deactivate, 450);
+        }, { passive: true });
+
+        container.addEventListener('pointercancel', function (e) {
+          if (e.pointerType === 'touch') deactivate();
+        }, { passive: true });
+
+        window.addEventListener('scroll', function () {
+          if (state.touchActive) deactivate();
+        }, { passive: true });
+
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener('change', function () {
+            if (reducedMotionQuery.matches) deactivate();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
